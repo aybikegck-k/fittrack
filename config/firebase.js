@@ -1,0 +1,36 @@
+import { initializeApp, getApp, getApps } from 'firebase/app';
+import {
+  initializeAuth,
+  getAuth,
+  getReactNativePersistence,
+} from 'firebase/auth';
+import { getFirestore } from 'firebase/firestore';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBvvxCY67Ob1ThO7e-ukjOQQQIfXhpsoVo",
+  authDomain: "fittrack-7bdea.firebaseapp.com",
+  projectId: "fittrack-7bdea",
+  storageBucket: "fittrack-7bdea.firebasestorage.app",
+  messagingSenderId: "185737871520",
+  appId: "1:185737871520:web:daa721f62de15705b8c9c5"
+};
+
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+
+let auth;
+try {
+  auth = initializeAuth(app, {
+    persistence: getReactNativePersistence(AsyncStorage),
+  });
+} catch (error) {
+  if (error.code === 'auth/already-initialized') {
+    auth = getAuth(app);
+  } else {
+    throw error;
+  }
+}
+
+const db = getFirestore(app);
+
+export { auth, db };

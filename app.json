@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "FitTrack",
+    "slug": "fittrack",
+    "version": "1.0.0",
+    "scheme": "fittrack",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "FitTrack aktivite mesafenizi hesaplamak için konumunuza erişmek istiyor."
+        }
+      ],
+      [
+        "expo-sensors",
+        {
+          "motionPermission": "FitTrack hareket verilerinize erişmek istiyor."
+        }
+      ],
+      "expo-notifications",
+      "expo-font"
+    ],
+    "android": {
+      "package": "com.student.fittrack",
+      "permissions": [
+        "android.permission.ACTIVITY_RECOGNITION"
+      ]
+    },
+    "ios": {
+      "bundleIdentifier": "com.student.fittrack",
+      "infoPlist": {
+        "NSMotionUsageDescription": "FitTrack hareket ve sensör verilerinizi ölçmek için izin istiyor."
+      }
+    }
+  }
+}
